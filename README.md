@@ -1,12 +1,14 @@
 # tracing-dinhani
 
-Installs a `tracing` subscriber with one fixed format: pipe-separated columns with local time with milliseconds, the level, the message padded to 20 characters, then each field as a bold name and a magenta value.
+Rust library that installs a `tracing` subscriber with a fixed format.
 
-This is for personal use: it is the format I like, packaged so my scripts do not repeat the setup. There is nothing special about it; for any other format, configure `tracing-subscriber` directly.
+Columns: local time with milliseconds, level, message padded to 16 characters, fields. Field names are bold and values are magenta.
 
 ```
-10:04:24.916 | INFO  | Finished             | scanned=2 stripped=2 saved=1040 saved_mb=0.6
+10:04:24.916 | INFO  | Finished         | scanned=2 stripped=2 saved=1040 saved_mb=0.6
 ```
+
+For personal use. For another format, use `tracing-subscriber` directly.
 
 ## Install
 
@@ -25,6 +27,6 @@ tracing_dinhani::init();
 info!(scanned = 2, "Finished");
 ```
 
-`init` installs the global subscriber, so it is called once, at the start of `main`.
+Call `init` once at the start of `main`.
 
-The level filter comes from `RUST_LOG` (`RUST_LOG=info,oxipng=warn`). Without it, the filter is INFO.
+The level filter comes from `RUST_LOG` (`RUST_LOG=info,oxipng=warn`). INFO by default.

@@ -18,16 +18,16 @@ use tracing_subscriber::fmt::time::ChronoLocal;
 use tracing_subscriber::fmt::time::FormatTime;
 use tracing_subscriber::registry::LookupSpan;
 
-/// Width the message is padded to, so the fields start in the same column.
+/// Message column width.
 const MESSAGE_WIDTH: usize = 16;
 
-/// Installs the global subscriber: local time with milliseconds, level, padded message and fields, separated by dim pipes, filtered by `RUST_LOG` or at INFO when it is not set.
+/// Installs the global subscriber. Level filter from `RUST_LOG`, INFO by default.
 pub fn init() {
     let filter = EnvFilter::builder().with_default_directive(LevelFilter::INFO.into()).from_env_lossy();
     tracing_subscriber::fmt().event_format(Line).with_env_filter(filter).init();
 }
 
-/// Formats an event as one line of pipe-separated columns.
+/// Formats an event as one line.
 struct Line;
 
 impl<S, N> FormatEvent<S, N> for Line
@@ -35,7 +35,7 @@ where
     S: Subscriber + for<'a> LookupSpan<'a>,
     N: for<'a> FormatFields<'a> + 'static,
 {
-    /// Writes time, level, message and fields, with the level and message padded to a fixed width.
+    /// Writes time, level, message and fields.
     fn format_event(&self, _ctx: &FmtContext<'_, S, N>, mut writer: Writer<'_>, event: &Event<'_>) -> fmt::Result {
         let mut columns = Columns::default();
         event.record(&mut columns);
@@ -59,17 +59,17 @@ where
     }
 }
 
-/// Message and formatted fields of one event.
+/// Message and fields of an event.
 #[derive(Default)]
 struct Columns {
-    /// Event message as plain text.
+    /// Message.
     message: String,
-    /// Fields as bold names and magenta values, separated by spaces.
+    /// Fields as `name=value`, separated by spaces.
     fields: String,
 }
 
 impl Visit for Columns {
-    /// Stores the message as plain text and appends every other field as `name=value`.
+    /// Stores the message and appends the other fields.
     fn record_debug(&mut self, field: &Field, value: &dyn fmt::Debug) {
         if field.name() == "message" {
             self.message = format!("{value:?}");
