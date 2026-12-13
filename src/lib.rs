@@ -19,7 +19,7 @@ use tracing_subscriber::fmt::time::FormatTime;
 use tracing_subscriber::registry::LookupSpan;
 
 /// Width the message is padded to, so the fields start in the same column.
-const MESSAGE_WIDTH: usize = 20;
+const MESSAGE_WIDTH: usize = 16;
 
 /// Installs the global subscriber: local time with milliseconds, level, padded message and fields, separated by dim pipes, filtered by `RUST_LOG` or at INFO when it is not set.
 pub fn init() {
